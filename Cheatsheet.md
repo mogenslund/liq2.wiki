@@ -27,6 +27,14 @@ c p p    Evaluate current s-expression
 Examples
 
 ```clojure
+(ns user
+  (:require [clojure.string :as str]
+            [liq2.editor :as editor]
+            [liq2.buffer :as buffer]
+            [liq2.modes.clojure-mode :as clojure-mode]
+            [liq2.modes.minibuffer-mode :as minibuffer-mode]
+            [liq2.util :as util]))
+
 (do (swap! editor/state
            assoc-in
            [::editor/modes :clojure-mode :normal "c" "p" "a"]
