@@ -27,7 +27,16 @@ c p p    Evaluate current s-expression
 Examples
 
 ```clojure
-(do (swap! editor/state assoc-in [::editor/modes :clojure-mode :normal "c" "p" "a"] #(editor/message (str "It works " (rand-int 99)))) nil)
-(do (swap! editor/state update ::minibuffer-mode/commands #(cons [#"^:test (\d+)" (fn [n] (editor/message n))] %)) nil)
+(do (swap! editor/state
+           assoc-in
+           [::editor/modes :clojure-mode :normal "c" "p" "a"]
+           #(editor/message (str "It works " (rand-int 99))))
+    nil)
+
+(do (swap! editor/state
+           update
+           ::minibuffer-mode/commands
+           #(cons [#"^:test (\d+)" (fn [n] (editor/message n))] %))
+    nil)
 ```
 This `(do ... nil)` part is to avoid the whole editor to be returned and printed!
