@@ -14,19 +14,32 @@ $        End of line
 gg       Beginning of buffer
 G        End of buffer
 zt       Scroll so cursor is on top of the window
+w        Forward to beginning of word
+e        Forward to end of word 
+b        Backward to beginning of word
+/<search> Search
+n        Find next
 ```
 
 ## Insert mode
 ```clojure
-w        Forward to beginning of word
-e        Forward to end of word 
-b        Backward to beginning of word
+i        Insert before cursor
+a        Insert after cursor
+o        Append new line below
 ```
 
 ## Editing
 ```clojure
+v        Visual mode
 r        Replace character
 u        Undo
+ciw      Change inner  word
+ci(      Change inner ()
+ci[      Change inner []
+ci{      Change inner {}
+ca(      Change all ()
+ca[      Change all []
+ca{      Change all {}
 ```
 
 ## Marking Text
@@ -38,23 +51,64 @@ u        Undo
 yy       Yank (copy) a line
 p        Put (paste) after cursor
 P        Put (paste) before cursor
+yiw      Copy inner  word
+yi(      Copy inner ()
+yi[      Copy inner []
+yi{      Copy inner {}
+ya(      Copy all ()
+ya[      Copy all []
+ya{      Copy all {}
+x        Delete cut character
+D        Delete to end of line
+diw      Delete/cut inner  word
+di(      Delete/cut inner ()
+di[      Delete/cut inner []
+di{      Delete/cut inner {}
+da(      Delete/cut all ()
+da[      Delete/cut all []
+da{      Delete/cut all {}
 ```
 
 ## Evaluation
+Evaluation inside editor
 
 ```clojure
-c p p    Evaluate current s-expression
+c p p    Evaluate current s-expression (or selection)
 ```
 
-## Exiting
+Start external REPL
+
+```clojure
+clj -J-Dclojure.server.repl="{:port 5555 :accept clojure.core.server/repl}"
+```
+
+Connect to the external REPL
+
+```clojure
+:jack-in <port> (e.g jack-in 5555)
+f5       Evaluate current s-expression (or selection) in external repl
+:jack-out
+```
+
+
+## Buffers and files
+
+```clojure
+C-b      Previous buffer (Great for toggle between two buffers)
+:w       Write file
+:wq      Write file and quit
+:e <path> Edit file
+:e .     Open file navigator
+C-space  Buffer navigator 
+:buffers Buffer navigator
+```
 
 ## Commands
 ```clojure
 :q       Quit
 :q!      Force quit
-:w       Write file
-:e <path> Edit file
-:e .     Open file navigator
+Q        Record macro (Q again to stop recording)
+q        Play macro
 ```
 
 
