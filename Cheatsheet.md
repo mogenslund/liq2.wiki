@@ -2,23 +2,58 @@
 
 ## Keybindings
 
-### Normal mode
+## Cursor movement
 ```clojure
-h        left
-j        down
-k        up
-l        right
+h        Left
+j        Down
+k        Up
+l        Right
+%        Move to matching paren
+0        Beginning of line
+$        End of line
+gg       Beginning of buffer
+G        End of buffer
+zt       Scroll so cursor is on top of the window
 ```
+
+## Insert mode
+```clojure
+w        Forward to beginning of word
+e        Forward to end of word 
+b        Backward to beginning of word
+```
+
+## Editing
+```clojure
+r        Replace character
+u        Undo
+```
+
+## Marking Text
+```clojure
+```
+
+## Cut and paste
+```clojure
+yy       Yank (copy) a line
+p        Put (paste) after cursor
+P        Put (paste) before cursor
+```
+
+## Evaluation
 
 ```clojure
 c p p    Evaluate current s-expression
 ```
+
+## Exiting
 
 ## Commands
 ```clojure
 :q       Quit
 :q!      Force quit
 :w       Write file
+:e <path> Edit file
 :e .     Open file navigator
 ```
 
