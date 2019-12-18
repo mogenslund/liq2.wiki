@@ -74,6 +74,7 @@ Evaluation inside editor
 
 ```clojure
 c p p    Evaluate current s-expression (or selection)
+C-b      Useful for returning to previous buffer from output buffer
 ```
 
 Start external REPL
@@ -133,4 +134,27 @@ Examples
        update
        ::minibuffer-mode/commands
        #(cons [#"^:test (\d+)" (fn [n] (editor/message n))] %))
+```
+
+## .liq2 example
+
+Save a file in ~/.liq2 to load the content on startup.
+
+The example below will create an outputbuffer at the buttom of the window to make evaluation and result flow more smooth.
+
+
+```clojure
+(ns user
+  (:require [liq2.editor :as editor]
+            [liq2.buffer :as buffer]))
+
+(let [w (editor/get-window)
+      rows (w ::buffer/rows)
+      cols (w ::buffer/cols w)]
+  (editor/set-setting :auto-switch-to-output false)
+  (editor/apply-to-buffer "output" #(assoc % ::buffer/window {::buffer/top (- rows 5) ::buffer/left 1 ::buffer/rows 5 ::buffer/cols cols}))
+  (editor/apply-to-buffer "scratch" #(assoc % ::buffer/window {::buffer/top 1 ::buffer/left 1 ::buffer/rows (- rows 7) ::buffer/cols cols}))
+  (editor/new-buffer "-----------------------------" {:name "*delimeter*" :top (- rows 6) :left 1 :rows 1 :cols cols})
+  (editor/switch-to-buffer "scratch")
+  (editor/paint-buffer))
 ```
