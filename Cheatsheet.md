@@ -70,16 +70,13 @@ Examples
             [liq2.modes.minibuffer-mode :as minibuffer-mode]
             [liq2.util :as util]))
 
-(do (swap! editor/state
-           assoc-in
-           [::editor/modes :clojure-mode :normal "c" "p" "a"]
-           #(editor/message (str "It works " (rand-int 99))))
-    nil)
+(swap! editor/state
+       assoc-in
+       [::editor/modes :clojure-mode :normal "c" "p" "a"]
+       #(editor/message (str "It works " (rand-int 99))))
 
-(do (swap! editor/state
-           update
-           ::minibuffer-mode/commands
-           #(cons [#"^:test (\d+)" (fn [n] (editor/message n))] %))
-    nil)
+(swap! editor/state
+       update
+       ::minibuffer-mode/commands
+       #(cons [#"^:test (\d+)" (fn [n] (editor/message n))] %))
 ```
-This `(do ... nil)` part is to avoid the whole editor to be returned and printed!
