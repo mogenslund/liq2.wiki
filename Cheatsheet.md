@@ -124,6 +124,7 @@ C-space  Buffer navigator
 ```clojure
 :q       Quit
 :q!      Force quit
+:snake   Play snake
 Q        Record macro (Q again to stop recording)
 q        Play macro
 ```
