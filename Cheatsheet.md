@@ -13,9 +13,12 @@ l        Right
 $        End of line
 gg       Beginning of buffer
 G        End of buffer
+gi       Typeahead headline and definition navigation
 zt       Scroll so cursor is on top of the window
 w        Forward to beginning of word
+W        Forward to beginning of word (including punctation)
 e        Forward to end of word 
+E        Forward to end of word (including punctation)
 b        Backward to beginning of word
 /<search> Search
 n        Find next
@@ -26,6 +29,9 @@ n        Find next
 i        Insert before cursor
 a        Insert after cursor
 o        Append new line below
+O        Append new line above
+I        Insert at beginning of line (first non-blank character)
+A        Insert at line end
 ```
 
 ## Editing
@@ -40,6 +46,16 @@ ci{      Change inner {}
 ca(      Change all ()
 ca[      Change all []
 ca{      Change all {}
+cc       Change entire line
+C        Change to end of line
+c$       Change to end of line
+J        Join current to line below, one space between
+gJ       Join current to line below, no space between 
+```
+
+## Misc
+```clojure
+gf       Navigate to file below cursor
 ```
 
 ## Marking Text
